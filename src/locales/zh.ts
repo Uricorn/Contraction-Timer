@@ -61,7 +61,6 @@ export const zh: Record<string, string> = {
   "{time} since the last one began": "距上一次宫缩开始已过 {time}",
   "paused for {time}": "已暂停 {time}",
   "avg {time}": "平均 {time}",
-  "{n} of 60 min": "{n} / 60 分钟",
   "in progress": "进行中",
   first: "第一次",
   "{time} after the previous began": "在上一次开始后 {time}",
@@ -330,4 +329,11 @@ export const zh: Record<string, string> = {
   "what and when": "什么药，何时服用",
   "Pain level now": "目前疼痛程度",
   "1 to 10": "1 到 10 分",
+  "Based on your last {n} hours.": "基于您最近 {n} 小时的记录。",
+  "{n} hours of both": "{n} 小时均满足",
+  "{n} of {total} min": "{n} / {total} 分钟",
+  "Contractions have matched {rule} for {n} full hours. It may be time to head to the hospital or birth centre. Call ahead to let them know you are coming.":
+    "宫缩已连续 {n} 小时符合 {rule}。可能该前往医院或分娩中心了。请提前致电告知您正在前往。",
+  ": 3 minutes apart, a minute long, for 2 hours. Pick it if your doula or midwife gave you these numbers.":
+    "：每 3 分钟一次，每次 1 分钟，持续 2 小时。若导乐或助产士给了您这组数字，请选这一项。",
 };

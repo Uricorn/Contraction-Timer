@@ -62,7 +62,6 @@ export const ko: Record<string, string> = {
   "{time} since the last one began": "이전 진통 시작 후 {time}",
   "paused for {time}": "{time} 동안 일시정지됨",
   "avg {time}": "평균 {time}",
-  "{n} of 60 min": "{n} / 60분",
   "in progress": "진행 중",
   first: "첫 번째",
   "{time} after the previous began": "이전 진통 시작 {time} 후",
@@ -339,4 +338,11 @@ export const ko: Record<string, string> = {
   "what and when": "어떤 약을 언제",
   "Pain level now": "현재 통증 정도",
   "1 to 10": "1~10점",
+  "Based on your last {n} hours.": "최근 {n}시간을 기준으로 합니다.",
+  "{n} hours of both": "{n}시간 동안 둘 다 충족",
+  "{n} of {total} min": "{n} / {total}분",
+  "Contractions have matched {rule} for {n} full hours. It may be time to head to the hospital or birth centre. Call ahead to let them know you are coming.":
+    "진통이 {n}시간 동안 계속 {rule} 기준에 해당했습니다. 병원이나 출산 센터로 갈 때일 수 있습니다. 가는 중이라고 미리 전화로 알려 주세요.",
+  ": 3 minutes apart, a minute long, for 2 hours. Pick it if your doula or midwife gave you these numbers.":
+    ": 3분 간격, 1분 지속, 2시간 동안. 둘라나 조산사가 이 숫자를 알려 주었다면 이것을 고르세요.",
 };

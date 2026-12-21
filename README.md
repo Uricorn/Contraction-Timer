@@ -19,7 +19,7 @@ Your data never leaves your phone.
 ## Why you'll like it
 
 - **Built for exhausted hands and tired eyes.** One big button starts and stops a contraction. The background colour tells you contracting or resting at a glance.
-- **Answers the real question: "is it time?"** A "When to go" panel tracks the 5-1-1 / 4-1-1 / 3-1-1 guideline (your choice) with a progress meter for each digit, and can notify you when you hit it. A "when to call right away" card is always one tap away.
+- **Answers the real question: "is it time?"** A "When to go" panel tracks the 5-1-1 / 4-1-1 / 3-1-1 / 3-1-2 guideline (your choice, the last digit is hours) with a progress meter for each digit, and can notify you when you hit it. A "when to call right away" card is always one tap away.
 - **Private by design.** Fully offline, no account, no analytics. Nothing is uploaded, ever.
 - **Calm, not clinical.** Soft design, light and dark modes, and a button that gently breathes with you during a contraction.
 - **Made for your partner too.** Breathing pacer, words to say, and evidence-rated partner tips with links to Cochrane, NHS and NICE.

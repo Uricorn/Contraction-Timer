@@ -172,10 +172,23 @@ function tick() {
   const s = windowStats(data.contractions, now, undefined, data.breaks);
   $("stat-count").textContent = String(s.count);
   const m = ruleMeters(data.contractions, now, data.rule, data.breaks);
-  $("d-apart").textContent = data.rule.split("-")[0];
+  // Each digit of the rule names its own meter; the last one is hours, not minutes.
+  const [apartMin, lengthMin, holdHours] = data.rule.split("-");
+  const hold = Number(holdHours);
+  $("d-apart").textContent = apartMin;
+  $("d-length").textContent = lengthMin;
+  $("d-hold").textContent = holdHours;
+  $("l-hold").textContent = hold === 1 ? t("hour of both") : t("{n} hours of both", { n: hold });
+  $("guide-sub").textContent =
+    hold === 1 ? t("Based on your last hour.") : t("Based on your last {n} hours.", { n: hold });
   setMeter("apart", m.apart, (v) => t("avg {time}", { time: formatDuration(v) }));
   setMeter("length", m.length, (v) => t("avg {time}", { time: formatDuration(v) }));
-  setMeter("hour", m.hour, (v) => t("{n} of 60 min", { n: Math.floor(v / MINUTE) }), true);
+  setMeter(
+    "hold",
+    m.hold,
+    (v) => t("{n} of {total} min", { n: Math.floor(v / MINUTE), total: m.hold.goal / MINUTE }),
+    true,
+  );
 
   const danger = dangerSigns(data.contractions, now);
   const dangerBox = $("danger");
@@ -185,10 +198,16 @@ function tick() {
   ].filter((w): w is string => !!w);
   dangerBox.hidden = warnings.length === 0;
   dangerBox.textContent = warnings.join(" ");
-  const metText = t(
-    "Contractions have matched {rule} for a full hour. It may be time to head to the hospital or birth centre. Call ahead to let them know you are coming.",
-    { rule: data.rule },
-  );
+  const metText =
+    hold === 1
+      ? t(
+          "Contractions have matched {rule} for a full hour. It may be time to head to the hospital or birth centre. Call ahead to let them know you are coming.",
+          { rule: data.rule },
+        )
+      : t(
+          "Contractions have matched {rule} for {n} full hours. It may be time to head to the hospital or birth centre. Call ahead to let them know you are coming.",
+          { rule: data.rule, n: hold },
+        );
   if (prevAlert) {
     if (m.met && !prevAlert.met) void notify(t("Contraction Timer"), metText);
     if (danger.long && !prevAlert.long) void notify(t("Contraction Timer"), warnings[0]);

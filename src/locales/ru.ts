@@ -63,7 +63,6 @@ export const ru: Record<string, string> = {
   "{time} since the last one began": "{time} с начала предыдущей",
   "paused for {time}": "пауза {time}",
   "avg {time}": "в среднем {time}",
-  "{n} of 60 min": "{n} из 60 мин",
   "in progress": "идёт",
   first: "первая",
   "{time} after the previous began": "{time} после начала предыдущей",
@@ -347,4 +346,11 @@ export const ru: Record<string, string> = {
   "what and when": "какое и когда",
   "Pain level now": "Уровень боли сейчас",
   "1 to 10": "от 1 до 10",
+  "Based on your last {n} hours.": "По данным за последние {n} часа.",
+  "{n} hours of both": "{n} часа обоих условий",
+  "{n} of {total} min": "{n} из {total} мин",
+  "Contractions have matched {rule} for {n} full hours. It may be time to head to the hospital or birth centre. Call ahead to let them know you are coming.":
+    "Схватки соответствуют {rule} в течение {n} полных часов. Возможно, пора ехать в роддом или родильный центр. Позвоните заранее, чтобы предупредить о приезде.",
+  ": 3 minutes apart, a minute long, for 2 hours. Pick it if your doula or midwife gave you these numbers.":
+    ": каждые 3 минуты, по минуте, в течение двух часов. Выбирайте, если доула или акушерка дали вам эти цифры.",
 };

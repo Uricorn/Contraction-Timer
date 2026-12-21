@@ -62,7 +62,6 @@ export const ja: Record<string, string> = {
   "{time} since the last one began": "前回の開始から {time}",
   "paused for {time}": "{time} 一時停止",
   "avg {time}": "平均 {time}",
-  "{n} of 60 min": "{n} / 60 分",
   "in progress": "進行中",
   first: "最初",
   "{time} after the previous began": "前回の開始から {time} 後",
@@ -343,4 +342,11 @@ export const ja: Record<string, string> = {
   "what and when": "薬の名前と時間",
   "Pain level now": "現在の痛みの程度",
   "1 to 10": "1〜10",
+  "Based on your last {n} hours.": "直近{n}時間のデータに基づきます。",
+  "{n} hours of both": "{n}時間、両方満たす",
+  "{n} of {total} min": "{n} / {total} 分",
+  "Contractions have matched {rule} for {n} full hours. It may be time to head to the hospital or birth centre. Call ahead to let them know you are coming.":
+    "陣痛が{n}時間続けて {rule} に当てはまっています。病院または助産施設に向かう時期かもしれません。向かうことを事前に電話で伝えましょう。",
+  ": 3 minutes apart, a minute long, for 2 hours. Pick it if your doula or midwife gave you these numbers.":
+    "：3分間隔・1分間・2時間続く場合。ドゥーラや助産師からこの数字を言われた場合に選びます。",
 };

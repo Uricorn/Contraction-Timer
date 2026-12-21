@@ -63,7 +63,6 @@ export const he: Record<string, string> = {
   "{time} since the last one began": "{time} מתחילת הקודם",
   "paused for {time}": "מושהה {time}",
   "avg {time}": "ממוצע {time}",
-  "{n} of 60 min": "{n} מתוך 60 דקות",
   "in progress": "מתבצע",
   first: "ראשון",
   "{time} after the previous began": "{time} אחרי תחילת הקודם",
@@ -333,4 +332,11 @@ export const he: Record<string, string> = {
   "what and when": "איזו ומתי",
   "Pain level now": "רמת כאב כעת",
   "1 to 10": "1 עד 10",
+  "Based on your last {n} hours.": "לפי {n} השעות האחרונות.",
+  "{n} hours of both": "{n} שעות של שניהם",
+  "{n} of {total} min": "{n} מתוך {total} דקות",
+  "Contractions have matched {rule} for {n} full hours. It may be time to head to the hospital or birth centre. Call ahead to let them know you are coming.":
+    "הצירים תואמים ל-{rule} במשך {n} שעות שלמות. ייתכן שהגיע הזמן לצאת לבית החולים או למרכז הלידה. כדאי להתקשר מראש ולעדכן שמגיעים.",
+  ": 3 minutes apart, a minute long, for 2 hours. Pick it if your doula or midwife gave you these numbers.":
+    ": 3 דקות בין ציר לציר, דקה אורך, במשך שעתיים. מתאים אם הדולה או המיילדת נתנו לך את המספרים האלה.",
 };

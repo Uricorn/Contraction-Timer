@@ -79,6 +79,18 @@ describe("checkRule", () => {
     expect(checkRule(steady, HOUR, "3-1-1").patternOk).toBe(false);
     expect(checkRule(steady, HOUR, "5-1-1").patternOk).toBe(true);
   });
+  it("stays met once the pattern has held for the whole window", () => {
+    expect(checkRule(steady, 64 * MINUTE).met).toBe(true);
+    const steady3 = Array.from({ length: 50 }, (_, i) => mk(i * 3, 65));
+    expect(checkRule(steady3, 125 * MINUTE, "3-1-2").met).toBe(true);
+  });
+  it("needs a full two hours for 3-1-2", () => {
+    const steady3 = Array.from({ length: 41 }, (_, i) => mk(i * 3, 65));
+    const almost = checkRule(steady3, 119 * MINUTE, "3-1-2");
+    expect(almost.patternOk).toBe(true);
+    expect(almost.met).toBe(false);
+    expect(checkRule(steady3, 120 * MINUTE, "3-1-2").met).toBe(true);
+  });
 });
 
 describe("ruleMeters", () => {
@@ -87,8 +99,15 @@ describe("ruleMeters", () => {
     const m = ruleMeters(steady, HOUR, "5-1-1");
     expect(m.apart).toMatchObject({ goal: 5 * MINUTE, ok: true, fill: 1 });
     expect(m.length).toMatchObject({ goal: MINUTE, ok: true, fill: 1 });
-    expect(m.hour.ok).toBe(true);
+    expect(m.hold).toMatchObject({ goal: HOUR, ok: true, fill: 1 });
     expect(m.met).toBe(true);
+  });
+  it("counts the hold meter to two hours for 3-1-2", () => {
+    const steady3 = Array.from({ length: 41 }, (_, i) => mk(i * 3, 65));
+    const m = ruleMeters(steady3, 120 * MINUTE, "3-1-2");
+    expect(m.hold).toMatchObject({ goal: 2 * HOUR, fill: 1, ok: true });
+    expect(m.met).toBe(true);
+    expect(ruleMeters(steady3, 119 * MINUTE, "3-1-2").hold.fill).toBeCloseTo(119 / 120, 2);
   });
   it("shows 3-1-1 against the same data as not yet reached", () => {
     const m = ruleMeters(steady, HOUR, "3-1-1");
@@ -101,7 +120,7 @@ describe("ruleMeters", () => {
     const m = ruleMeters([], 0);
     expect(m.apart.value).toBeNull();
     expect(m.apart.fill).toBe(0);
-    expect(m.hour.fill).toBe(0);
+    expect(m.hold.fill).toBe(0);
   });
 });
 

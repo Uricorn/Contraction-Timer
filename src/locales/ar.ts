@@ -64,7 +64,6 @@ export const ar: Record<string, string> = {
   "{time} since the last one began": "{time} منذ بدء الانقباض السابق",
   "paused for {time}": "متوقّف منذ {time}",
   "avg {time}": "المعدّل {time}",
-  "{n} of 60 min": "{n} من 60 دقيقة",
   "in progress": "جارٍ",
   first: "الأول",
   "{time} after the previous began": "{time} بعد بدء السابق",
@@ -341,4 +340,11 @@ export const ar: Record<string, string> = {
   "what and when": "أي دواء ومتى",
   "Pain level now": "مستوى الألم الآن",
   "1 to 10": "من 1 إلى 10",
+  "Based on your last {n} hours.": "بناءً على آخر {n} ساعات.",
+  "{n} hours of both": "{n} ساعات من الاثنين معًا",
+  "{n} of {total} min": "{n} من {total} دقيقة",
+  "Contractions have matched {rule} for {n} full hours. It may be time to head to the hospital or birth centre. Call ahead to let them know you are coming.":
+    "تطابقت انقباضاتكِ مع قاعدة {rule} لمدة {n} ساعات كاملة. قد يحين وقت التوجّه إلى المستشفى أو مركز الولادة. اتصلي مسبقًا لإبلاغهم بقدومكِ.",
+  ": 3 minutes apart, a minute long, for 2 hours. Pick it if your doula or midwife gave you these numbers.":
+    ": كل 3 دقائق، مدة دقيقة، لمدة ساعتين. اختاريها إذا أعطتكِ الدولا أو القابلة هذه الأرقام.",
 };
