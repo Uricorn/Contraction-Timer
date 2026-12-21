@@ -63,7 +63,6 @@ export const uk: Record<string, string> = {
   "{time} since the last one began": "{time} від початку попередньої",
   "paused for {time}": "пауза {time}",
   "avg {time}": "у середньому {time}",
-  "{n} of 60 min": "{n} з 60 хв",
   "in progress": "триває",
   first: "перша",
   "{time} after the previous began": "{time} після початку попередньої",
@@ -346,4 +345,11 @@ export const uk: Record<string, string> = {
   "what and when": "які і коли",
   "Pain level now": "Рівень болю зараз",
   "1 to 10": "від 1 до 10",
+  "Based on your last {n} hours.": "За даними за останні {n} години.",
+  "{n} hours of both": "{n} години обох умов",
+  "{n} of {total} min": "{n} з {total} хв",
+  "Contractions have matched {rule} for {n} full hours. It may be time to head to the hospital or birth centre. Call ahead to let them know you are coming.":
+    "Перейми відповідають {rule} протягом {n} повних годин. Можливо, час їхати до пологового або пологового центру. Зателефонуйте заздалегідь, щоб попередити про приїзд.",
+  ": 3 minutes apart, a minute long, for 2 hours. Pick it if your doula or midwife gave you these numbers.":
+    ": кожні 3 хвилини, тривалістю хвилину, протягом двох годин. Обирайте, якщо доула або акушерка дали вам ці цифри.",
 };

@@ -64,7 +64,6 @@ export const it: Record<string, string> = {
   "{time} since the last one began": "{time} dall'inizio dell'ultima",
   "paused for {time}": "in pausa da {time}",
   "avg {time}": "media {time}",
-  "{n} of 60 min": "{n} di 60 min",
   "in progress": "in corso",
   first: "prima",
   "{time} after the previous began": "{time} dopo l'inizio della precedente",
@@ -355,4 +354,11 @@ export const it: Record<string, string> = {
   "what and when": "quale e quando",
   "Pain level now": "Livello di dolore adesso",
   "1 to 10": "da 1 a 10",
+  "Based on your last {n} hours.": "In base alle tue ultime {n} ore.",
+  "{n} hours of both": "{n} ore di entrambe",
+  "{n} of {total} min": "{n} di {total} min",
+  "Contractions have matched {rule} for {n} full hours. It may be time to head to the hospital or birth centre. Call ahead to let them know you are coming.":
+    "Le contrazioni corrispondono a {rule} da {n} ore intere. Potrebbe essere il momento di andare in ospedale o nella casa di maternità. Telefona prima per avvisare che stai arrivando.",
+  ": 3 minutes apart, a minute long, for 2 hours. Pick it if your doula or midwife gave you these numbers.":
+    ": ogni 3 minuti, di un minuto, per 2 ore. Sceglila se la tua doula o ostetrica ti ha dato questi numeri.",
 };

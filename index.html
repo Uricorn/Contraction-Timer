@@ -51,6 +51,7 @@
               <button type="button" role="radio" data-rule="5-1-1">5-1-1</button>
               <button type="button" role="radio" data-rule="4-1-1">4-1-1</button>
               <button type="button" role="radio" data-rule="3-1-1">3-1-1</button>
+              <button type="button" role="radio" data-rule="3-1-2">3-1-2</button>
             </div>
           </div>
           <p id="guide-sub" class="guide-sub">Based on your last hour.</p>
@@ -70,6 +71,10 @@
                 <strong>3-1-1</strong>: latest. Only if you live close, or your midwife or doctor
                 told you to wait longer.
               </li>
+              <li>
+                <strong>3-1-2</strong>: 3 minutes apart, a minute long, for 2 hours. Pick it if your
+                doula or midwife gave you these numbers.
+              </li>
             </ul>
             <p>
               If your provider gave you a number, use theirs. Not sure? Pick 5-1-1 and call them.
@@ -87,7 +92,7 @@
             </div>
           </div>
           <div class="meter" id="m-length">
-            <span class="digit">1</span>
+            <span class="digit" id="d-length">1</span>
             <div class="meter-body">
               <div class="meter-line">
                 <span>minute long or more</span>
@@ -96,14 +101,14 @@
               <div class="bar"><i id="b-length"></i></div>
             </div>
           </div>
-          <div class="meter" id="m-hour">
-            <span class="digit">1</span>
+          <div class="meter" id="m-hold">
+            <span class="digit" id="d-hold">1</span>
             <div class="meter-body">
               <div class="meter-line">
-                <span>hour of both</span>
-                <strong id="v-hour">–</strong>
+                <span id="l-hold">hour of both</span>
+                <strong id="v-hold">–</strong>
               </div>
-              <div class="bar"><i id="b-hour"></i></div>
+              <div class="bar"><i id="b-hold"></i></div>
             </div>
           </div>
 

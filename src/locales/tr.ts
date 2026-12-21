@@ -64,7 +64,6 @@ export const tr: Record<string, string> = {
   "{time} since the last one began": "Son kasılmanın başlamasından bu yana {time}",
   "paused for {time}": "{time} duraklatıldı",
   "avg {time}": "ort. {time}",
-  "{n} of 60 min": "60 dk içinde {n}",
   "in progress": "devam ediyor",
   first: "ilk",
   "{time} after the previous began": "Öncekinin başlamasından {time} sonra",
@@ -352,4 +351,11 @@ export const tr: Record<string, string> = {
   "what and when": "hangisi ve ne zaman",
   "Pain level now": "Şu anki ağrı düzeyi",
   "1 to 10": "1 ile 10 arası",
+  "Based on your last {n} hours.": "Son {n} saatinize göre.",
+  "{n} hours of both": "{n} saat boyunca ikisi de",
+  "{n} of {total} min": "{total} dk içinde {n}",
+  "Contractions have matched {rule} for {n} full hours. It may be time to head to the hospital or birth centre. Call ahead to let them know you are coming.":
+    "Kasılmalar {n} saattir {rule} kuralına uyuyor. Hastaneye veya doğum merkezine gitme zamanı gelmiş olabilir. Geleceğinizi haber vermek için önceden arayın.",
+  ": 3 minutes apart, a minute long, for 2 hours. Pick it if your doula or midwife gave you these numbers.":
+    ": 3 dakika arayla, bir dakika süren, 2 saat boyunca. Doulanız veya ebeniz bu sayıları verdiyse bunu seçin.",
 };

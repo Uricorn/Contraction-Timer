@@ -14,16 +14,29 @@ export interface Break {
   end: number | null;
 }
 
-export type RuleKey = "5-1-1" | "4-1-1" | "3-1-1";
+export type RuleKey = "5-1-1" | "4-1-1" | "3-1-1" | "3-1-2";
 
 export const MINUTE = 60_000;
 export const HOUR = 60 * MINUTE;
 
-/** Common "call your midwife/hospital" guidelines: apart (min), length (min), for an hour. */
-export const RULES: Record<RuleKey, { interval: number; duration: number }> = {
-  "5-1-1": { interval: 5, duration: 1 },
-  "4-1-1": { interval: 4, duration: 1 },
-  "3-1-1": { interval: 3, duration: 1 },
+export interface Rule {
+  /** Most minutes between contractions, start to start. */
+  interval: number;
+  /** Least minutes each contraction lasts. */
+  duration: number;
+  /** Hours the pattern has to hold: the last digit of the name. */
+  hold: number;
+}
+
+/**
+ * Common "call your midwife/hospital" guidelines: apart (min), length (min),
+ * and for how many hours (some hospitals say two, not one).
+ */
+export const RULES: Record<RuleKey, Rule> = {
+  "5-1-1": { interval: 5, duration: 1, hold: 1 },
+  "4-1-1": { interval: 4, duration: 1, hold: 1 },
+  "3-1-1": { interval: 3, duration: 1, hold: 1 },
+  "3-1-2": { interval: 3, duration: 1, hold: 2 },
 };
 
 export interface Data {
@@ -108,18 +121,18 @@ export function windowStats(
 }
 
 export interface RuleResult {
-  /** The last hour's averages currently match the rule. */
+  /** The rule's window of averages currently matches the pattern. */
   patternOk: boolean;
-  /** Pattern matches AND has held for the full hour. */
+  /** Pattern matches AND has held for the rule's whole window. */
   met: boolean;
-  /** 0..1 of the hour for which the pattern has held. */
+  /** 0..1 of the rule's window for which the pattern has held. */
   progress: number;
 }
 
 /**
  * "5-1-1"-style guidance: contractions at most `interval` minutes apart, at
- * least `duration` minutes long, sustained for an hour. A prompt to call your
- * midwife/hospital, not medical advice.
+ * least `duration` minutes long, sustained for `hold` hours. A prompt to call
+ * your midwife/hospital, not medical advice.
  */
 export function checkRule(
   list: Contraction[],
@@ -127,23 +140,33 @@ export function checkRule(
   rule: RuleKey = "5-1-1",
   breaks: Break[] = [],
 ): RuleResult {
-  const { interval, duration } = RULES[rule];
-  const stats = windowStats(list, now, HOUR, breaks);
-  const first = sortByStart(list).find((c) => c.start >= now - HOUR && c.start <= now);
-  const span = first ? now - first.start : 0;
-  const gaps = intervals(
-    sortByStart(list).filter((c) => c.start >= now - HOUR && c.start <= now),
-    breaks,
-  );
+  const { interval, duration, hold } = RULES[rule];
+  const windowMs = hold * HOUR;
+  const stats = windowStats(list, now, windowMs, breaks);
+  const inWindow = sortByStart(list).filter((c) => c.start >= now - windowMs && c.start <= now);
+  const gaps = intervals(inWindow, breaks);
   // An average alone can hide a very uneven pattern (2 min, 8 min, 2 min...).
   const steady = gaps.every((g) => g <= interval * MINUTE * 1.5);
+  // How long the steady run has lasted: walk back from the newest contraction
+  // while every gap still fits the rule, so a pattern that has already held for
+  // the whole window keeps its progress instead of dropping when the oldest
+  // contraction slides out of the window.
+  const all = sortByStart(list).filter((c) => c.start <= now);
+  let first = all.at(-1)?.start ?? null;
+  for (let i = all.length - 1; i > 0; i--) {
+    const gap = all[i].start - all[i - 1].start;
+    if (gap > interval * MINUTE * 1.5 || crossesBreak(all[i - 1].start, all[i].start, breaks))
+      break;
+    first = all[i - 1].start;
+  }
+  const span = first === null ? 0 : now - first;
   const patternOk =
     steady &&
     stats.avgInterval !== null &&
     stats.avgDuration !== null &&
     stats.avgInterval <= interval * MINUTE &&
     stats.avgDuration >= duration * MINUTE;
-  const progress = patternOk ? Math.min(1, span / HOUR) : 0;
+  const progress = patternOk ? Math.min(1, span / windowMs) : 0;
   return { patternOk, met: patternOk && progress >= 1, progress };
 }
 
@@ -162,8 +185,8 @@ export interface RuleMeters {
   apart: Meter;
   /** Average length vs "at least 1 minute". */
   length: Meter;
-  /** How long both goals have held vs one hour. */
-  hour: Meter;
+  /** How long both goals have held vs the rule's hold (one hour for 5-1-1). */
+  hold: Meter;
   met: boolean;
 }
 
@@ -174,8 +197,9 @@ export function ruleMeters(
   rule: RuleKey = "5-1-1",
   breaks: Break[] = [],
 ): RuleMeters {
-  const { interval, duration } = RULES[rule];
-  const stats = windowStats(list, now, HOUR, breaks);
+  const { interval, duration, hold } = RULES[rule];
+  const windowMs = hold * HOUR;
+  const stats = windowStats(list, now, windowMs, breaks);
   const r = checkRule(list, now, rule, breaks);
   const apartGoal = interval * MINUTE;
   const lengthGoal = duration * MINUTE;
@@ -194,7 +218,7 @@ export function ruleMeters(
       fill: l === null ? 0 : Math.min(1, l / lengthGoal),
       ok: l !== null && l >= lengthGoal,
     },
-    hour: { value: r.progress * HOUR, goal: HOUR, fill: r.progress, ok: r.met },
+    hold: { value: r.progress * windowMs, goal: windowMs, fill: r.progress, ok: r.met },
     met: r.met,
   };
 }
