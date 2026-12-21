@@ -33,6 +33,10 @@ Your data never leaves your phone.
 - Pause and resume (paused gaps are left out of the averages)
 - Hospital bag checklist and hospital notes, both editable
 - History with delete, CSV export and "clear all"
+- Send a code, or a link that opens the app ready to add, so your partner's contractions merge into
+  your log without duplicates
+- Time format (device, 12-hour or 24-hour) and four colour palettes, chosen at the bottom of any
+  screen
 - Screen stays awake while a contraction is running; state survives closing the app or restarts
 - Works offline (service worker on the web, bundled assets on Android)
 

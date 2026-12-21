@@ -12,7 +12,25 @@
   --accent: #6a53ad;
   --orb-a: #c9b6f0;
   --orb-b: #9b82d6;
+  /* Text on a filled accent control. */
+  --on-accent: #fff;
   font-family: ui-rounded, "Nunito", "Quicksand", "Segoe UI", system-ui, sans-serif;
+}
+/* Colour palettes change the accent and the orb only, so light and dark keep their calm ground. */
+:root[data-palette="mint"] {
+  --accent: #2f7d63;
+  --orb-a: #a9e3cd;
+  --orb-b: #62b795;
+}
+:root[data-palette="rose"] {
+  --accent: #a63d63;
+  --orb-a: #f3b9cd;
+  --orb-b: #d97f9f;
+}
+:root[data-palette="ocean"] {
+  --accent: #2b6386;
+  --orb-a: #a8d3e8;
+  --orb-b: #5fa3c6;
 }
 @media (prefers-color-scheme: dark) {
   :root {
@@ -29,6 +47,22 @@
     --orb-b: #6a53ad;
     --orb-ink: #fff;
     --accent: #8f78d0;
+    --on-accent: #1d1b2b;
+  }
+  :root[data-palette="mint"] {
+    --accent: #6cc4a3;
+    --orb-a: #5aa98b;
+    --orb-b: #2f7d63;
+  }
+  :root[data-palette="rose"] {
+    --accent: #e08bab;
+    --orb-a: #cf7797;
+    --orb-b: #a63d63;
+  }
+  :root[data-palette="ocean"] {
+    --accent: #74b6d8;
+    --orb-a: #5f9dbe;
+    --orb-b: #2b6386;
   }
   body[data-state="resting"] {
     --orb-a: #3f8a6d;
@@ -409,7 +443,7 @@ a {
 }
 .seg button[aria-checked="true"] {
   background: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
 }
 
 .meter {
@@ -731,6 +765,65 @@ input[type="checkbox"] {
 .info .src {
   display: block;
   margin: 0.2rem 0 0.6rem;
+}
+
+/* Display preferences (footer): the time format and the colour palette. */
+.prefs {
+  display: grid;
+  gap: 1rem;
+  justify-items: center;
+  margin: 1.2rem 0;
+}
+.pref {
+  display: grid;
+  justify-items: center;
+  gap: 0.4rem;
+}
+.pref-label {
+  margin: 0;
+  font-weight: 800;
+  color: var(--ink);
+}
+.prefs .small {
+  margin: 0;
+}
+.swatches {
+  display: flex;
+  gap: 0.5rem;
+}
+.swatch {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background: none;
+  padding: 0.5rem;
+  display: grid;
+  place-items: center;
+}
+.swatch::before {
+  content: "";
+  width: 100%;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--swatch);
+}
+.swatch[data-palette="lavender"] {
+  --swatch: #9b82d6;
+}
+.swatch[data-palette="mint"] {
+  --swatch: #62b795;
+}
+.swatch[data-palette="rose"] {
+  --swatch: #d97f9f;
+}
+.swatch[data-palette="ocean"] {
+  --swatch: #5fa3c6;
+}
+/* The chosen palette takes the accent ring and a tint of its own colour. */
+.swatch[aria-checked="true"] {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--swatch) 22%, transparent);
 }
 
 /* Language picker (footer). The field is drawn by the app: some phone browsers paint

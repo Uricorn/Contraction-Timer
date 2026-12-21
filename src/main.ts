@@ -1,13 +1,30 @@
 import "./style.css";
 import { initTips } from "./tips";
-import { initViews } from "./views";
+import { initViews, showView } from "./views";
 import { initChecklist } from "./checklist";
 import { initNotes } from "./notes";
 import { getLocale, initI18n, t } from "./i18n";
 import { alertsEnabled, disableAlerts, enableAlerts, notify } from "./alerts";
 import { drawTrend } from "./chart";
 import { openEditor, toLocalInput } from "./editor";
-import { downloadJson, summaryText } from "./share";
+import {
+  codeFromHash,
+  decodeCode,
+  downloadJson,
+  encodeCode,
+  mergeContractions,
+  shareLink,
+  summaryText,
+} from "./share";
+import {
+  applyPalette,
+  hour12Option,
+  KEY as SETTINGS_KEY,
+  loadSettings,
+  saveSettings,
+  type Clock,
+  type Palette,
+} from "./settings";
 import { showToast } from "./toast";
 import { icons } from "./icons";
 import {
@@ -37,6 +54,8 @@ const $ = <T extends HTMLElement>(id: string): T => {
 };
 
 let data = parseStored(localStorage.getItem(KEY));
+const settings = loadSettings();
+applyPalette(settings.palette);
 let lastTap = 0;
 
 const save = () => {
@@ -114,9 +133,20 @@ const pauseBtn = $<HTMLButtonElement>("pause");
 const list = $("list");
 const empty = $("empty");
 const rule = $("rule");
-const segButtons = document.querySelectorAll<HTMLButtonElement>(".seg button");
+const segButtons = document.querySelectorAll<HTMLButtonElement>(".seg button[data-rule]");
 const time = (ms: number) =>
-  new Date(ms).toLocaleTimeString(getLocale(), { hour: "2-digit", minute: "2-digit" });
+  new Date(ms).toLocaleTimeString(getLocale(), {
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: hour12Option(settings.clock),
+  });
+/** A date and a time, for the summary of what a partner's code holds. */
+const stamp = (ms: number) =>
+  new Date(ms).toLocaleString(getLocale(), {
+    dateStyle: "short",
+    timeStyle: "short",
+    hour12: hour12Option(settings.clock),
+  });
 
 /** Drops the leading emoji from a translated label (the locale keys still carry it). */
 const stripEmoji = (s: string) => s.replace(/^\S+\s+/, "");
@@ -398,7 +428,7 @@ $("waters-delete").addEventListener("click", () => {
 });
 
 $("share").addEventListener("click", async () => {
-  const text = summaryText(data, Date.now(), t, getLocale());
+  const text = summaryText(data, Date.now(), t, getLocale(), hour12Option(settings.clock));
   try {
     if (navigator.share) await navigator.share({ title: t("Contraction Timer"), text });
     else {
@@ -410,12 +440,152 @@ $("share").addEventListener("click", async () => {
   }
 });
 
+// Display preferences: the time format and the colour palette.
+const clockButtons = document.querySelectorAll<HTMLButtonElement>(".seg button[data-clock]");
+const swatches = document.querySelectorAll<HTMLButtonElement>(".swatch");
+
+function renderPrefs() {
+  clockButtons.forEach((b) =>
+    b.setAttribute("aria-checked", String(b.dataset.clock === settings.clock)),
+  );
+  swatches.forEach((b) =>
+    b.setAttribute("aria-checked", String(b.dataset.palette === settings.palette)),
+  );
+}
+
+clockButtons.forEach((b) =>
+  b.addEventListener("click", () => {
+    const choice = b.dataset.clock;
+    if (choice === "system" || choice === "12" || choice === "24") {
+      settings.clock = choice as Clock;
+    }
+    saveSettings(settings);
+    renderPrefs();
+    render();
+  }),
+);
+
+swatches.forEach((b) =>
+  b.addEventListener("click", () => {
+    const choice = b.dataset.palette as Palette | undefined;
+    if (!choice) return;
+    settings.palette = choice;
+    saveSettings(settings);
+    applyPalette(choice);
+    renderPrefs();
+  }),
+);
+
+async function copy(text: string, done: string) {
+  try {
+    await navigator.clipboard.writeText(text);
+    showToast(done);
+  } catch {
+    /* clipboard blocked: the field can still be selected by hand */
+  }
+}
+
+// A code, or a link that opens this app, that carries the contractions to a partner.
+const partnerDialog = $<HTMLDialogElement>("partner-dialog");
+let partnerCode = "";
+let partnerLink: string | null = null;
+
+$("partner").addEventListener("click", () => {
+  partnerCode = encodeCode(data);
+  partnerLink = shareLink(partnerCode, location.origin + location.pathname);
+  $<HTMLInputElement>("partner-code").value = partnerCode;
+  $<HTMLInputElement>("partner-link").value = partnerLink ?? "";
+  $("partner-link-wrap").hidden = partnerLink === null;
+  $("partner-long").hidden = partnerLink !== null;
+  partnerDialog.showModal();
+});
+$("partner-copy").addEventListener("click", () => void copy(partnerCode, t("Copied to clipboard")));
+$("partner-copy-link").addEventListener("click", () => {
+  if (partnerLink) void copy(partnerLink, t("Copied to clipboard"));
+});
+$("partner-send").addEventListener("click", async () => {
+  const text = partnerLink ?? partnerCode;
+  try {
+    if (navigator.share) await navigator.share({ title: t("Contraction Timer"), text });
+    else await copy(text, t("Copied to clipboard"));
+  } catch {
+    /* share cancelled */
+  }
+});
+$("partner-close").addEventListener("click", () => partnerDialog.close());
+
+// Add the contractions a partner's code carries.
+const importDialog = $<HTMLDialogElement>("import-dialog");
+const importCode = $<HTMLTextAreaElement>("import-code");
+const importSummary = $("import-summary");
+const importError = $("import-error");
+const importPaste = $("import-paste");
+
+function summarize(list: Contraction[]): string {
+  const rows = sortByStart(list);
+  const last = rows.at(-1);
+  const times = { from: stamp(rows[0].start), to: stamp(last?.end ?? last?.start ?? 0) };
+  return rows.length === 1
+    ? t("1 contraction — {from} – {to}", times)
+    : t("{count} contractions — {from} – {to}", { count: rows.length, ...times });
+}
+
+/** Read the box, and show what it holds; from a link the paste box gives way to the summary. */
+function showIncoming(fromLink = false) {
+  const list = decodeCode(importCode.value);
+  const ok = list !== null && list.length > 0;
+  importPaste.hidden = fromLink && ok;
+  importSummary.hidden = !ok;
+  if (ok) importSummary.textContent = summarize(list);
+  importError.hidden = !fromLink || ok;
+}
+
+function openImport(code: string | null, fromLink = false) {
+  importCode.value = code ?? "";
+  showIncoming(fromLink);
+  importDialog.showModal();
+}
+
+$("import").addEventListener("click", () => openImport(null));
+importCode.addEventListener("input", () => showIncoming(false));
+$("import-cancel").addEventListener("click", () => importDialog.close());
+$("import-add").addEventListener("click", () => {
+  const list = decodeCode(importCode.value);
+  if (!list) {
+    importError.hidden = false;
+    return;
+  }
+  const merged = mergeContractions(data.contractions, list);
+  data.contractions = merged.list;
+  importDialog.close();
+  save();
+  render();
+  showToast(
+    merged.added === 0
+      ? t("Nothing new to add.")
+      : merged.added === 1
+        ? t("Added 1 contraction.")
+        : t("Added {count} contractions.", { count: merged.added }),
+  );
+});
+
+/** A link from a message carries its code in the address; use it once, then forget it. */
+function openFromHash(): void {
+  const code = codeFromHash(location.hash);
+  if (!code) return;
+  history.replaceState(null, "", location.pathname + location.search);
+  showView("history");
+  openImport(code, true);
+}
+addEventListener("hashchange", openFromHash);
+
 // Everything besides the timing data that lives in localStorage (checklist, notes, language, alerts).
 const EXTRA_KEYS = [
   "contraction-timer:checklist:v2",
   "contraction-timer:notes:v3",
   "contraction-timer:lang",
   "contraction-timer:alerts",
+  SETTINGS_KEY,
 ];
 
 function collectExtras(): Record<string, string> {
@@ -547,7 +717,9 @@ initViews();
 initTips();
 initChecklist();
 initNotes();
+renderPrefs();
 render();
+openFromHash();
 setInterval(tick, 1000);
 if (activeContraction()) void holdScreen(true);
 
