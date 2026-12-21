@@ -8,6 +8,7 @@
   --muted: #6a6180;
   --orb-ink: #2b2440;
   --panel: rgba(255, 255, 255, 0.65);
+  --dialog: #fffdfa;
   --accent: #6a53ad;
   --orb-a: #c9b6f0;
   --orb-b: #9b82d6;
@@ -22,6 +23,7 @@
     --ink: #f1ecfa;
     --muted: #b3aac8;
     --panel: rgba(255, 255, 255, 0.08);
+    --dialog: #322d47;
     --accent: #b9a3ee;
     --orb-a: #8f78d0;
     --orb-b: #6a53ad;
@@ -731,8 +733,10 @@ input[type="checkbox"] {
   margin: 0.2rem 0 0.6rem;
 }
 
-/* Language picker (footer) */
+/* Language picker (footer). The field is drawn by the app: some phone browsers paint
+   their own white field under a native select, which hides light text in the dark theme. */
 .lang {
+  position: relative;
   margin: 0.6rem 0;
 }
 .lang select {
@@ -741,7 +745,33 @@ input[type="checkbox"] {
   background: var(--panel);
   border: 1px solid rgb(0 0 0 / 12%);
   border-radius: 0.6rem;
-  padding: 0.3rem 0.6rem;
+  padding-block: 0.3rem;
+  padding-inline: 0.6rem 1.9rem;
+  appearance: none;
+  color-scheme: light;
+}
+/* The arrow: two borders turned 45deg, so it takes the theme's muted colour. */
+.lang::after {
+  content: "";
+  position: absolute;
+  inset-inline-end: 0.85rem;
+  top: 50%;
+  width: 0.45rem;
+  height: 0.45rem;
+  margin-top: -0.35rem;
+  border-right: 2px solid var(--muted);
+  border-bottom: 2px solid var(--muted);
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+.lang select option {
+  background: var(--bg-idle);
+  color: var(--ink);
+}
+@media (prefers-color-scheme: dark) {
+  .lang select {
+    color-scheme: dark;
+  }
 }
 
 /* Keep numerals and timer-style values left-to-right inside right-to-left text. */
@@ -825,11 +855,12 @@ dialog {
   border-radius: 1.2rem;
   padding: 1.2rem;
   width: min(92vw, 24rem);
-  background: var(--bg-idle);
+  background: var(--dialog);
   color: var(--ink);
 }
+/* The page behind is pushed well back, so its text never reads inside the dialog. */
 dialog::backdrop {
-  background: rgba(0, 0, 0, 0.4);
+  background: rgba(12, 9, 20, 0.62);
 }
 dialog label {
   display: block;
