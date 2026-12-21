@@ -779,6 +779,8 @@
           </div>
           <div class="actions wrap">
             <button id="share" type="button" class="link">Share summary</button>
+            <button id="partner" type="button" class="link">Share with partner</button>
+            <button id="import" type="button" class="link">Add from partner</button>
             <button id="backup" type="button" class="link">Back up</button>
             <button id="restore" type="button" class="link">Restore</button>
             <input id="restore-file" type="file" accept="application/json" hidden />
@@ -822,12 +824,103 @@
         </dialog>
       </div>
 
+      <dialog id="partner-dialog" aria-labelledby="partner-title">
+        <h2 id="partner-title">Share with partner</h2>
+        <p class="small">Send this to your partner. It opens the app ready to add.</p>
+        <label>Code <input id="partner-code" readonly /></label>
+        <div id="partner-link-wrap">
+          <label>Link <input id="partner-link" readonly /></label>
+        </div>
+        <p id="partner-long" class="small" hidden>
+          The link is too long to send. Share the code instead.
+        </p>
+        <div class="actions wrap">
+          <button id="partner-send" class="soft" type="button">Send</button>
+          <button id="partner-copy" class="link" type="button">Copy code</button>
+          <button id="partner-copy-link" class="link" type="button">Copy link</button>
+          <button id="partner-close" class="link" type="button">Cancel</button>
+        </div>
+      </dialog>
+
+      <dialog id="import-dialog" aria-labelledby="import-title">
+        <h2 id="import-title">Add from partner</h2>
+        <p id="import-summary" class="small" hidden></p>
+        <label id="import-paste"
+          >Code from your partner
+          <textarea id="import-code" rows="2"></textarea>
+        </label>
+        <p id="import-error" class="notice" role="alert" hidden>
+          That code is not one from this app.
+        </p>
+        <div class="actions wrap">
+          <button id="import-add" class="soft" type="button">Add</button>
+          <button id="import-cancel" class="link" type="button">Cancel</button>
+        </div>
+      </dialog>
+
       <footer>
         <p>
           Not medical advice. Always follow your midwife or doctor. Everything stays on this device.
         </p>
+        <section class="prefs" aria-label="Display">
+          <div class="pref">
+            <p class="pref-label">Time</p>
+            <div class="seg" role="radiogroup" aria-label="Time">
+              <button type="button" role="radio" data-clock="system" aria-checked="true">
+                System
+              </button>
+              <button type="button" role="radio" data-clock="12" aria-checked="false">
+                12-hour
+              </button>
+              <button type="button" role="radio" data-clock="24" aria-checked="false">
+                24-hour
+              </button>
+            </div>
+            <p class="small">Used for the times in the log.</p>
+          </div>
+          <div class="pref">
+            <p class="pref-label">Colour</p>
+            <div class="swatches" role="radiogroup" aria-label="Colour">
+              <button
+                type="button"
+                role="radio"
+                class="swatch"
+                data-palette="lavender"
+                aria-checked="true"
+                aria-label="Lavender"
+              ></button>
+              <button
+                type="button"
+                role="radio"
+                class="swatch"
+                data-palette="mint"
+                aria-checked="false"
+                aria-label="Mint"
+              ></button>
+              <button
+                type="button"
+                role="radio"
+                class="swatch"
+                data-palette="rose"
+                aria-checked="false"
+                aria-label="Rose"
+              ></button>
+              <button
+                type="button"
+                role="radio"
+                class="swatch"
+                data-palette="ocean"
+                aria-checked="false"
+                aria-label="Ocean"
+              ></button>
+            </div>
+          </div>
+        </section>
         <p class="lang"><select id="lang" aria-label="Language"></select></p>
-        <p><a href="https://github.com/Uricorn/Contraction-Timer">Source code</a></p>
+        <p>
+          <a href="https://github.com/Uricorn/Contraction-Timer">Source code</a> ·
+          <a href="https://uricorn.github.io/Nursing-Tracker/">Nursing Tracker</a>
+        </p>
       </footer>
     </main>
 
